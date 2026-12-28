@@ -55,7 +55,7 @@ input[type=range]:focus-visible{outline:2px solid var(--y);outline-offset:2px;bo
 .best div{border:2px solid var(--y);border-radius:16px;padding:6px 12px 7px;font-weight:700;font-size:13px;line-height:1.2}
 .best div span{display:block;color:var(--y);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .best div b{font-family:var(--loud);font-weight:400;font-size:19px;text-transform:uppercase}
-.th,.row .top{display:grid;grid-template-columns:44px minmax(120px,1.25fr) repeat(6,minmax(0,1fr)) 96px;gap:10px;align-items:center}
+.th,.row .top{display:grid;grid-template-columns:44px minmax(170px,1.7fr) repeat(6,minmax(0,1fr)) 96px;gap:10px;align-items:center}
 .th{padding:0 18px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
 .th span{transition:opacity .2s}.th span.off,.row .c.off{opacity:.28}
 .th span:last-child{text-align:right;color:var(--y)}
@@ -206,9 +206,9 @@ var T = {
   avg: 'średnia grupy', you: 'Ty', yours: 'twoja gra', sample: 'przykład',
   meH: 'Twoja <span class="hl">gra.</span>', meHs: 'Jak <span class="hl">ci poszło.</span>', meL: 'Tak wyglądało twoje myślenie w pięciu pokojach. Bez ocen z wiedzy, bez porównywania z innymi.',
   meLs: 'Tak wygląda widok kandydata po grze. To przykładowy wynik: zagraj, a zobaczysz tu swój.',
-  s1: 'pokoi ukończonych', s2: 'czas zadań', s3: 'prób łącznie', good: 'W tym jesteś <span class="hl">dobry.</span>', hard: 'Tu było trudniej.', all: 'Wszystko po kolei',
-  note: 'To jeden poniedziałek w grze, nie cała ty. <span class="hl">O zaproszeniu decyduje człowiek.</span>', play: 'Zagraj', again: 'Zagraj jeszcze raz', toHr: 'Zobacz widok HR',
-  fine: 'Przykładowa tablica do przykładowej gry. Wszystkie osoby, imiona, liczby i czasy są wymyślone. Allegro z nami nie współpracuje i nic tutaj nie obiecuje pracy, terminu ani pieniędzy. Tablica pokazuje, jak ktoś radził sobie z zadaniami w pokojach (pamięć, logika, przyczyna i skutek, sekwencje, rozwiązywanie problemów, tempo). Nie ocenia wiedzy, twarzy, głosu ani nastroju. Sposób liczenia punktów jest przykładowy. Jeśli grałeś w tej przeglądarce, twój wynik jest czytany tylko z jej pamięci i nigdzie nie jest wysyłany. TALENTER to nazwa aplikacji Greenroom, pomysłu Bartka.' },
+  s1: 'pokoi ukończonych', s2: 'czas zadań', s3: 'prób łącznie', good: 'Twoje <span class="hl">mocne strony.</span>', hard: 'Tu było trudniej.', all: 'Wszystko po kolei',
+  note: 'To jeden poniedziałek w grze, nie cały obraz ciebie. <span class="hl">O zaproszeniu decyduje człowiek.</span>', play: 'Zagraj', again: 'Zagraj jeszcze raz', toHr: 'Zobacz widok HR',
+  fine: 'Przykładowa tablica do przykładowej gry. Wszystkie osoby, imiona, liczby i czasy są wymyślone. Allegro z nami nie współpracuje i nic tutaj nie obiecuje pracy, terminu ani pieniędzy. Tablica pokazuje, jak ktoś radził sobie z zadaniami w pokojach (pamięć, logika, przyczyna i skutek, sekwencje, rozwiązywanie problemów, tempo). Nie ocenia wiedzy, twarzy, głosu ani nastroju. Sposób liczenia punktów jest przykładowy. Jeśli gra była grana w tej przeglądarce, wynik jest czytany tylko z jej pamięci i nigdzie nie jest wysyłany. TALENTER to nazwa aplikacji Greenroom, pomysłu Bartka.' },
  en: { ex: 'Example', hr: 'HR', me: 'Candidate', job: 'Allegro · Senior Manager, CX Process Management & Automation · <b>example</b>',
   hrH: 'Who thinks <span class="hl">how.</span>', hrL: 'Set with the sliders what matters in this role. The ranking sorts itself. Click a person to see their profile.',
   wH: 'What matters?', wP: 'Slide right: counts more. Left: counts less.', lv: ['skip', 'a little', 'medium', 'important', 'key'],
@@ -216,7 +216,7 @@ var T = {
   avg: 'group average', you: 'You', yours: 'your game', sample: 'example',
   meH: 'Your <span class="hl">game.</span>', meHs: 'How <span class="hl">it went.</span>', meL: 'This is how you thought your way through five rooms. No knowledge marks, no comparing with others.',
   meLs: 'This is what a candidate sees after the game. An example result: play, and yours shows here.',
-  s1: 'rooms finished', s2: 'time on tasks', s3: 'tries in total', good: 'You are <span class="hl">good at this.</span>', hard: 'This was harder.', all: 'Everything in order',
+  s1: 'rooms finished', s2: 'time on tasks', s3: 'tries in total', good: 'Your <span class="hl">strong sides.</span>', hard: 'This was harder.', all: 'Everything in order',
   note: 'This is one Monday in a game, not all of you. <span class="hl">A person decides who is invited.</span>', play: 'Play', again: 'Play again', toHr: 'See the HR view',
   fine: 'An example board for an example game. All people, names, numbers and times are invented. Allegro does not work with us, and nothing here promises a job, a date or money. The board shows how someone handled the tasks in the rooms (memory, logic, cause and effect, sequences, problem solving, pace). It does not rate knowledge, a face, a voice or a mood. The way points are counted is an example. If you played in this browser, your result is read only from its own storage and is sent nowhere. TALENTER is the app name for Greenroom, Bartek’s idea.' }
 };
@@ -280,7 +280,7 @@ function drawHr() {
   '<div class="th"><span>#</span><span>' + t('cand') + '</span>' + CRIT.map(function (c, i) { return '<span data-c="' + i + '">' + cs(c) + '</span>'; }).join('') + '<span>' + t('match') + '</span></div><div id="rows">' +
   ALL.map(function (p) {
    return '<div class="row' + (p.me ? ' me' : '') + '" data-id="' + p.id + '"><button type="button" class="top" aria-expanded="false"><span class="rk"></span><span class="who"><span class="av" style="background:' + p.col + '">' + p.name.replace(/[^A-ZŁŻŚĆ]/g, '').slice(0, 2) + '</span><span><b>' + p.name + '</b><small>' + (p.me ? t('yours') : t('sample')) + '</small></span></span>' +
-    p.s.map(function (s, i) { return '<span class="c' + (BEST[i] === p ? ' top1' : '') + '" data-c="' + i + '"><i>' + cs(CRIT[i]).slice(0, 5) + '</i><b>' + s + '</b><u><s style="width:' + s + '%"></s></u></span>'; }).join('') +
+    p.s.map(function (s, i) { return '<span class="c' + (BEST[i] === p ? ' top1' : '') + '" data-c="' + i + '"><i>' + cs(CRIT[i]).slice(0, 3) + '</i><b>' + s + '</b><u><s style="width:' + s + '%"></s></u></span>'; }).join('') +
     '<span class="tot"></span></button><div class="det"></div></div>';
   }).join('') + '</div></div></div>';
  $$('input[type=range]', v).forEach(function (el) { el.addEventListener('input', function () { W[+el.dataset.i] = +el.value; $$('.pre button', v).forEach(function (b) { b.classList.remove('on'); }); sort(true); }); });

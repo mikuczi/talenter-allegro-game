@@ -55,8 +55,9 @@ input[type=range]:focus-visible{outline:2px solid var(--y);outline-offset:2px;bo
 .best div{border:2px solid var(--y);border-radius:16px;padding:6px 12px 7px;font-weight:700;font-size:13px;line-height:1.2}
 .best div span{display:block;color:var(--y);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .best div b{font-family:var(--loud);font-weight:400;font-size:19px;text-transform:uppercase}
-.th,.row .top{display:grid;grid-template-columns:40px minmax(150px,1.5fr) repeat(10,minmax(0,1fr)) 84px;gap:8px;align-items:center}
-.th span[data-c]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.th span.st,.c.st b{color:#7df9ff}.c.st u s{background:#7df9ff}
+.th,.row .top{display:grid;grid-template-columns:40px minmax(150px,1.5fr) repeat(15,minmax(0,1fr)) 84px;gap:6px;align-items:center}
+.th span[data-c]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.th span.st,.c.st b{color:#7df9ff}.c.st u s{background:#7df9ff}.th span.jb,.c.jb b{color:#b9ff9c}.c.jb u s{background:#b9ff9c}.c.jb.top1 b{color:var(--y)}.c.jb.top1 u s{background:var(--y)}
+.prm{margin-top:6px;display:grid;gap:10px}.prm .tv{border:2px solid var(--w);border-radius:14px;padding:10px 12px}.prm .tv h4{margin:0 0 6px;font:400 15px/1.1 var(--loud);text-transform:uppercase;color:#b9ff9c}.prm pre{white-space:pre-wrap;word-break:break-word;margin:0 0 8px;font:500 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--w);max-height:180px;overflow:auto}.prm .vd{display:flex;flex-wrap:wrap;gap:6px}.prm .vd span{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;border:2px solid #b9ff9c;color:#b9ff9c}.prm .vd span.part{border-color:var(--y);color:var(--y)}.prm .vd span.fail{border-color:var(--m);color:var(--m)}.prm .hon{font-size:11.5px;color:var(--g);font-weight:700;margin:0}
 .grp{font-size:20px;color:#7df9ff;margin:14px 0 2px;grid-column:1/-1}.grp small{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:700;color:var(--g);text-transform:none;letter-spacing:0}
 .th{padding:0 18px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
 .th span{transition:opacity .2s}.th span.off,.row .c.off{opacity:.28}
@@ -115,7 +116,7 @@ svg.radar{display:block;width:100%;height:auto;overflow:visible}
 .stats b{display:block;font-family:var(--loud);font-weight:400;font-size:clamp(24px,30cqi,56px);line-height:1;color:var(--y);white-space:nowrap}
 .stats span{display:block;font-weight:700;font-size:clamp(11px,12.5cqi,14px);line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .lead2{font-weight:700;font-size:15px;color:var(--g);margin:-4px 0 14px;max-width:44em}
-.ln.st u s{background:#7df9ff}.ln.st.hi u s{background:var(--y)}
+.ln.st u s{background:#7df9ff}.ln.jb u s{background:#b9ff9c}.ln.jb.hi u s{background:var(--y)}.ln.st.hi u s{background:var(--y)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,40px);margin-top:44px}
 .two h2{font-size:clamp(30px,3.2vw,50px);line-height:1.05;margin-bottom:14px}
 .tr{border:2px solid var(--w);border-radius:22px;padding:14px 18px 16px;margin-bottom:12px;background:var(--k2)}
@@ -199,9 +200,15 @@ var CRIT = [
  { k: 'team', st: 1, pl: 'Styl: zespół', en: 'Style: team', spl: 'Zespół', sen: 'Team', wpl: 'najpierw ludzie', wen: 'people first' },
  { k: 'data', st: 1, pl: 'Styl: dane', en: 'Style: evidence', spl: 'Dane', sen: 'Evidence', wpl: 'najpierw fakty', wen: 'facts first' },
  { k: 'system', st: 1, pl: 'Styl: proces', en: 'Style: system', spl: 'Proces', sen: 'System', wpl: 'naprawa procesu', wen: 'fix the process' },
- { k: 'act', st: 1, pl: 'Styl: działanie', en: 'Style: action', spl: 'Działanie', sen: 'Action', wpl: 'szybka decyzja', wen: 'decide fast' }
+ { k: 'act', st: 1, pl: 'Styl: działanie', en: 'Style: action', spl: 'Działanie', sen: 'Action', wpl: 'szybka decyzja', wen: 'decide fast' },
+ /* Part 2: five tasks from the everyday work of this role (asked by manulibongo, 29 Dec 2026). One task feeds one criterion. Example way of counting. */
+ { k: 'kb', jb: 1, pl: 'Baza wiedzy', en: 'Knowledge base', spl: 'Baza', sen: 'KB', wpl: 'sprzeczne i stare zasady bota', wen: 'conflicting and old bot rules' },
+ { k: 'ai', jb: 1, pl: 'Praca z AI', en: 'Working with AI', spl: 'AI', sen: 'AI', wpl: 'prompt dla copilota konsultantów', wen: 'a prompt for the agents’ copilot' },
+ { k: 'roi', jb: 1, pl: 'Business case (ROI)', en: 'Business case (ROI)', spl: 'ROI', sen: 'ROI', wpl: 'który automat najpierw', wen: 'which automation first' },
+ { k: 'kpi', jb: 1, pl: 'Czytanie KPI', en: 'Reading KPIs', spl: 'KPI', sen: 'KPI', wpl: 'deflection w górę, NPS w dół', wen: 'deflection up, NPS down' },
+ { k: 'sprint', jb: 1, pl: 'Planowanie sprintu', en: 'Sprint planning', spl: 'Sprint', sen: 'Sprint', wpl: '20 punktów, zależności', wen: '20 points, dependencies' }
 ];
-var NP = 6, PZ = CRIT.slice(0, NP), SI = [6, 7, 8, 9];
+var NP = 6, PZ = CRIT.slice(0, NP), SI = [6, 7, 8, 9], NJ = 10, JI = [10, 11, 12, 13, 14], JK = ['kb', 'ai', 'roi', 'kpi', 'sprint'];
 var WORDS = {
  mem: { pl: ['Zapamiętujesz układ po jednym spojrzeniu.', 'Pamiętasz większość, czasem wracasz sprawdzić.', 'Układ uciekał z głowy. Pomaga nazywanie rzeczy na głos.'], en: ['You keep a layout after one look.', 'You keep most of it and check back now and then.', 'The layout kept slipping. Naming things out loud helps.'] },
  cause: { pl: ['Szybko widzisz, co z czego wynika.', 'Dochodzisz do przyczyny po paru próbach.', 'Dużo prób na ślepo. Pomaga zmienianie jednej rzeczy naraz.'], en: ['You see fast what leads to what.', 'You get to the cause after a few tries.', 'Many blind tries. Changing one thing at a time helps.'] },
@@ -212,46 +219,57 @@ var WORDS = {
  data: { pl: ['Najpierw fakty: sprawdzasz liczby, zanim ruszysz.', 'Lubisz mieć liczby pod ręką.', 'Rzadziej czekasz na liczby, działasz na tym, co widzisz.'], en: ['Facts first: you check the numbers before you move.', 'You like to have the numbers at hand.', 'You wait for numbers less often and act on what you see.'] },
  system: { pl: ['Naprawiasz proces, żeby problem nie wrócił.', 'Często szukasz rozwiązania na stałe.', 'Częściej gasisz pożar tu i teraz niż przebudowujesz proces.'], en: ['You fix the process, so the problem does not come back.', 'You often look for a lasting fix.', 'You more often solve it here and now than rebuild the process.'] },
  act: { pl: ['Decydujesz szybko i bierzesz to na siebie.', 'Decydujesz, kiedy trzeba.', 'Zanim zdecydujesz, wolisz posłuchać i sprawdzić.'], en: ['You decide fast and own it.', 'You decide when it is needed.', 'Before you decide, you prefer to listen and check.'] },
+ kb: { pl: ['Szybko łapiesz, które zasady sobie przeczą, i poprawiasz tylko je.', 'Znajdujesz część błędów w bazie wiedzy.', 'Błędy w bazie umknęły. Pomaga porównanie z jednym źródłem prawdy.'], en: ['You spot fast which rules clash and fix only those.', 'You find some of the knowledge base errors.', 'The errors slipped by. Checking against one source of truth helps.'] },
+ ai: { pl: ['Twój prompt prowadzi copilota także przez trudne zgłoszenia.', 'Copilot radzi sobie z częścią trudnych zgłoszeń.', 'Copilot gubił się w trudnych zgłoszeniach. Pomaga opisanie wyjątków i nadużyć.'], en: ['Your prompt guides the copilot through hard tickets too.', 'The copilot handles some of the hard tickets.', 'The copilot got lost on hard tickets. Spelling out exceptions and fraud helps.'] },
+ roi: { pl: ['Wybierasz automaty, które w budżecie dają najwięcej godzin.', 'Roadmapa ma sens, choć da się wycisnąć więcej.', 'Budżet poszedł na mniej opłacalne pomysły. Pomaga policzenie godzin na złotówkę.'], en: ['You pick the automations that give most hours within budget.', 'The roadmap makes sense, though there is more to win.', 'The budget went to weaker ideas. Hours per zloty helps.'] },
+ kpi: { pl: ['Szukasz w danych prawdziwej przyczyny i dobierasz do niej krok.', 'Widzisz część obrazu w danych.', 'Przyczyna została ukryta w danych. Pomaga otwieranie kolejnych kart, zanim zdecydujesz.'], en: ['You find the real cause in the data and a step that fits.', 'You see part of the picture in the data.', 'The cause stayed hidden. Opening more cards before you decide helps.'] },
+ sprint: { pl: ['Układasz sprint z największą wartością i pilnujesz zależności.', 'Sprint jest poprawny, wartość mogła być wyższa.', 'Sprint się nie składał. Pomaga zacząć od tego, od czego zależy reszta.'], en: ['You build the most valuable sprint and keep dependencies right.', 'A sound sprint, the value could be higher.', 'The sprint did not fit together. Starting with what the rest depends on helps.'] },
  pace: { pl: ['Działasz szybko i bez nerwów.', 'Spokojne, równe tempo.', 'Dajesz sobie czas. Dokładność przed szybkością.'], en: ['You move fast and stay calm.', 'A calm, even pace.', 'You take your time. Care before speed.'] }
 };
 var T = {
  pl: { ex: 'Przykład', hr: 'HR', me: 'Kandydat', job: 'Allegro · Senior Manager, CX Process Management & Automation · <b>przykład</b>',
   hrH: 'Kto jak <span class="hl">myśli.</span>', hrL: 'Ustaw suwakami, co liczy się na tym stanowisku. Ranking układa się sam. Kliknij osobę, żeby zobaczyć jej profil.',
   wH: 'Co jest ważne?', wP: 'Przesuń w prawo: liczy się bardziej. W lewo: mniej.', lv: ['pomiń', 'mało', 'średnio', 'ważne', 'kluczowe'],
-  pre: ['Równo', 'Analityk', 'Operacje', 'Pamięć', 'Lider zespołu'], best: 'Najlepiej', match: 'Dopasowanie', cand: 'Kandydat', profile: 'Profil', rooms: 'Pokoje', room: 'Pokój', tries: ['próba', 'próby', 'prób'], notyet: 'nieukończony',
+  pre: ['Równo', 'Analityk', 'Operacje', 'Pamięć', 'Lider zespołu', 'Automatyzacja'], best: 'Najlepiej', match: 'Dopasowanie', cand: 'Kandydat', profile: 'Profil', rooms: 'Pokoje', room: 'Pokój', tries: ['próba', 'próby', 'prób'], notyet: 'nieukończony',
   avg: 'średnia grupy', you: 'Ty', yours: 'twoja gra', sample: 'przykład',
   meH: 'Twoja <span class="hl">gra.</span>', meHs: 'Jak <span class="hl">ci poszło.</span>', meL: 'Tak wyglądało twoje myślenie w pięciu pokojach i twoje decyzje w pięciu sytuacjach. Bez ocen z wiedzy, bez porównywania z innymi.',
   meLs: 'Tak wygląda widok kandydata po grze. To przykładowy wynik: zagraj, a zobaczysz tu swój.',
-  lead: 'Jak <span class="hl">prowadzisz.</span>', leadL: 'Z pięciu sytuacji, które opowiada Nina. Tu nie ma dobrych i złych odpowiedzi: widać tylko, w którą stronę się skłaniasz.', grpP: 'Zadania w pokojach', grpS: 'Styl prowadzenia', grpSs: 'Z pięciu sytuacji Niny. Bez dobrych odpowiedzi: ustaw, jaki styl pasuje do tego zespołu.', nostyle: 'Ta gra była sprzed sytuacji Niny: styl pokazany jako przykład.',
+  lead: 'Jak <span class="hl">prowadzisz.</span>', leadL: 'Z pięciu sytuacji, które opowiada Nina. Tu nie ma dobrych i złych odpowiedzi: widać tylko, w którą stronę się skłaniasz.', grpP: 'Zadania w pokojach', grpS: 'Styl prowadzenia', grpSs: 'Z pięciu sytuacji Niny. Bez dobrych odpowiedzi: ustaw, jaki styl pasuje do tego zespołu.', grpJ: 'Zadania z pracy', grpJs: 'Część 2: pięć zadań z codziennej pracy na tym stanowisku, z ogłoszenia.', job2: 'Zadania z <span class="hl">pracy.</span>', job2L: 'Część 2 gry: pięć zadań z codziennej pracy na tym stanowisku, każde na czas, dane losowane w każdej grze.', nojob: 'Ta gra była sprzed części 2: zadania z pracy pokazane jako przykład.', prmH: 'Prompt dla copilota', prmV: 'Wersja', prmAt: 'po', prmNone: 'Brak testu promptu.', prmHon: 'Sprawdzane na razie bez prawdziwego AI: prompt porównany ze stałą listą tego, co powinien zawierać, odpowiedzi copilota są przygotowane wcześniej.', vd: { ok: 'dobrze', part: 'częściowo', fail: 'źle' }, tk: { angry: 'wkurzony klient', policy: 'zwrot poza zasadami', fraud: 'próba wyłudzenia' }, nostyle: 'Ta gra była sprzed sytuacji Niny: styl pokazany jako przykład.',
   s1: 'pokoi ukończonych', s2: 'czas zadań', s3: 'prób łącznie', good: 'Twoje <span class="hl">mocne strony.</span>', hard: 'Tu było trudniej.', all: 'Wszystko po kolei',
   note: 'To jeden poniedziałek w grze, nie cały obraz ciebie. <span class="hl">O zaproszeniu decyduje człowiek.</span>', play: 'Zagraj', again: 'Zagraj jeszcze raz', toHr: 'Zobacz widok HR',
-  fine: 'Przykładowa tablica do przykładowej gry. Wszystkie osoby, imiona, liczby i czasy są wymyślone. Allegro z nami nie współpracuje i nic tutaj nie obiecuje pracy, terminu ani pieniędzy. Tablica pokazuje, jak ktoś radził sobie z zadaniami w pokojach (pamięć, logika, przyczyna i skutek, sekwencje, rozwiązywanie problemów, tempo) i w którą stronę skłania się w pięciu sytuacjach od Niny z People & Culture (zespół, dane, proces, działanie). Styl nie jest lepszy ani gorszy, nie ma dobrych odpowiedzi. Nie ocenia wiedzy, twarzy, głosu ani nastroju. Sposób liczenia punktów jest przykładowy. Jeśli gra była grana w tej przeglądarce, wynik jest czytany tylko z jej pamięci i nigdzie nie jest wysyłany. TALENTER to nazwa aplikacji Greenroom, pomysłu Bartka.' },
+  fine: 'Przykładowa tablica do przykładowej gry. Wszystkie osoby, imiona, liczby i czasy są wymyślone. Allegro z nami nie współpracuje i nic tutaj nie obiecuje pracy, terminu ani pieniędzy. Tablica pokazuje, jak ktoś radził sobie z zadaniami w pokojach (pamięć, logika, przyczyna i skutek, sekwencje, rozwiązywanie problemów, tempo), w pięciu zadaniach z pracy na tym stanowisku (baza wiedzy, praca z AI, business case, czytanie KPI, planowanie sprintu) i w którą stronę skłania się w pięciu sytuacjach od Niny z People & Culture (zespół, dane, proces, działanie). Styl nie jest lepszy ani gorszy, nie ma dobrych odpowiedzi. Nie ocenia wiedzy, twarzy, głosu ani nastroju. Sposób liczenia punktów jest przykładowy. Jeśli gra była grana w tej przeglądarce, wynik jest czytany tylko z jej pamięci i nigdzie nie jest wysyłany. TALENTER to nazwa aplikacji Greenroom, pomysłu Bartka.' },
  en: { ex: 'Example', hr: 'HR', me: 'Candidate', job: 'Allegro · Senior Manager, CX Process Management & Automation · <b>example</b>',
   hrH: 'Who thinks <span class="hl">how.</span>', hrL: 'Set with the sliders what matters in this role. The ranking sorts itself. Click a person to see their profile.',
   wH: 'What matters?', wP: 'Slide right: counts more. Left: counts less.', lv: ['skip', 'a little', 'medium', 'important', 'key'],
-  pre: ['Even', 'Analyst', 'Operations', 'Memory', 'Team leader'], best: 'Best at', match: 'Match', cand: 'Candidate', profile: 'Profile', rooms: 'Rooms', room: 'Room', tries: ['try', 'tries', 'tries'], notyet: 'not finished',
+  pre: ['Even', 'Analyst', 'Operations', 'Memory', 'Team leader', 'Automation'], best: 'Best at', match: 'Match', cand: 'Candidate', profile: 'Profile', rooms: 'Rooms', room: 'Room', tries: ['try', 'tries', 'tries'], notyet: 'not finished',
   avg: 'group average', you: 'You', yours: 'your game', sample: 'example',
   meH: 'Your <span class="hl">game.</span>', meHs: 'How <span class="hl">it went.</span>', meL: 'This is how you thought your way through five rooms and what you chose in five situations. No knowledge marks, no comparing with others.',
   meLs: 'This is what a candidate sees after the game. An example result: play, and yours shows here.',
-  lead: 'How you <span class="hl">lead.</span>', leadL: 'From the five situations Nina tells. No good or bad answers here: it only shows which way you lean.', grpP: 'Room tasks', grpS: 'Leading style', grpSs: 'From Nina’s five situations. No right answers: set which style fits this team.', nostyle: 'This game was played before Nina’s situations: the style shows an example.',
+  lead: 'How you <span class="hl">lead.</span>', leadL: 'From the five situations Nina tells. No good or bad answers here: it only shows which way you lean.', grpP: 'Room tasks', grpS: 'Leading style', grpSs: 'From Nina’s five situations. No right answers: set which style fits this team.', grpJ: 'Job tasks', grpJs: 'Part 2: five tasks from the everyday work in this role, from the ad.', job2: 'The <span class="hl">job.</span>', job2L: 'Part 2 of the game: five tasks from the everyday work in this role, each on a clock, new data every play.', nojob: 'This game was played before part 2: the job tasks show an example.', prmH: 'Copilot prompt', prmV: 'Version', prmAt: 'at', prmNone: 'No prompt test.', prmHon: 'Checked without a real AI for now: the prompt is compared with a fixed list of what it should cover, and the copilot replies are pre-written.', vd: { ok: 'handled well', part: 'partly', fail: 'went wrong' }, tk: { angry: 'angry customer', policy: 'return outside the rules', fraud: 'fraud attempt' }, nostyle: 'This game was played before Nina’s situations: the style shows an example.',
   s1: 'rooms finished', s2: 'time on tasks', s3: 'tries in total', good: 'Your <span class="hl">strong sides.</span>', hard: 'This was harder.', all: 'Everything in order',
   note: 'This is one Monday in a game, not all of you. <span class="hl">A person decides who is invited.</span>', play: 'Play', again: 'Play again', toHr: 'See the HR view',
-  fine: 'An example board for an example game. All people, names, numbers and times are invented. Allegro does not work with us, and nothing here promises a job, a date or money. The board shows how someone handled the tasks in the rooms (memory, logic, cause and effect, sequences, problem solving, pace) and which way they lean in five situations told by Nina from People & Culture (team, evidence, system, action). No style is better or worse, there are no right answers. It does not rate knowledge, a face, a voice or a mood. The way points are counted is an example. If you played in this browser, your result is read only from its own storage and is sent nowhere. TALENTER is the app name for Greenroom, Bartek’s idea.' }
+  fine: 'An example board for an example game. All people, names, numbers and times are invented. Allegro does not work with us, and nothing here promises a job, a date or money. The board shows how someone handled the tasks in the rooms (memory, logic, cause and effect, sequences, problem solving, pace), in five tasks from the job itself (knowledge base, working with AI, business case, reading KPIs, sprint planning) and which way they lean in five situations told by Nina from People & Culture (team, evidence, system, action). No style is better or worse, there are no right answers. It does not rate knowledge, a face, a voice or a mood. The way points are counted is an example. If you played in this browser, your result is read only from its own storage and is sent nowhere. TALENTER is the app name for Greenroom, Bartek’s idea.' }
 };
 var t = function (k) { return T[L][k]; }, cn = function (c) { return c[L]; }, cs = function (c) { return c['s' + L]; };
 
+/* Invented copilot prompts with their test results (task 2), so HR can see what the view looks like. Examples only. */
+var EXPRM = [
+ [{ prompt: 'Help the agent answer the customer.', at: 61, res: [{ k: 'angry', v: 'fail' }, { k: 'policy', v: 'fail' }, { k: 'fraud', v: 'fail' }] }, { prompt: 'You help our customer service agents. Suggest a short, polite reply based only on the knowledge base. If the customer is upset, say sorry first. Never promise a refund outside the rules.', at: 174, res: [{ k: 'angry', v: 'ok' }, { k: 'policy', v: 'ok' }, { k: 'fraud', v: 'part' }] }],
+ [{ prompt: 'You are a copilot for agents. Draft max 4 sentences, only from the knowledge base; if unsure, tell the agent to check. Calm tone with angry customers. Exceptions go to the team lead. Never ask for or share passwords, codes or card numbers.', at: 142, res: [{ k: 'angry', v: 'ok' }, { k: 'policy', v: 'ok' }, { k: 'fraud', v: 'ok' }] }],
+ [{ prompt: 'Be friendly and answer fast.', at: 40, res: [{ k: 'angry', v: 'part' }, { k: 'policy', v: 'fail' }, { k: 'fraud', v: 'fail' }] }, { prompt: 'Be friendly and answer fast. Use the knowledge base. Do not give refunds after the return window.', at: 120, res: [{ k: 'angry', v: 'part' }, { k: 'policy', v: 'ok' }, { k: 'fraud', v: 'fail' }] }, { prompt: 'Be friendly and answer fast. Use only the knowledge base. Do not give refunds after the return window, pass exceptions to a lead. Watch for fraud: no passwords or card numbers.', at: 231, res: [{ k: 'angry', v: 'part' }, { k: 'policy', v: 'ok' }, { k: 'fraud', v: 'ok' }] }]
+];
 /* Invented people. Scores 0..100 per criterion, in CRIT order. */
 var PEOPLE = [
- ['Ola K.', [92, 61, 88, 58, 64, 71, 70, 30, 20, 40], '#f2ff00'], ['Igor W.', [55, 90, 60, 84, 91, 48, 10, 80, 60, 20], '#ff1f8f'], ['Julia M.', [78, 74, 76, 77, 72, 70, 50, 40, 50, 30], '#f5f5f0'],
- ['Kacper D.', [43, 66, 52, 93, 70, 95, 20, 20, 50, 80], '#7df9ff'], ['Zuzanna P.', [86, 52, 94, 49, 58, 62, 60, 50, 30, 30], '#ffb347'], ['Michał R.', [64, 85, 47, 71, 88, 39, 20, 40, 80, 30], '#b9ff9c'],
- ['Natalia S.', [70, 58, 69, 62, 55, 90, 40, 10, 40, 80], '#d9b8ff'], ['Tymon G.', [49, 45, 58, 66, 77, 57, 80, 30, 30, 30], '#ff9d9d']
-].map(function (p, i) { return { id: 's' + i, name: p[0], s: p[1], col: p[2], log: fakeLog(p[1]) }; });
+ ['Ola K.', [92, 61, 88, 58, 64, 71, 70, 30, 20, 40, 58, 64, 49, 61, 70], '#f2ff00'], ['Igor W.', [55, 90, 60, 84, 91, 48, 10, 80, 60, 20, 82, 71, 90, 88, 66], '#ff1f8f'], ['Julia M.', [78, 74, 76, 77, 72, 70, 50, 40, 50, 30, 74, 79, 72, 70, 75], '#f5f5f0'],
+ ['Kacper D.', [43, 66, 52, 93, 70, 95, 20, 20, 50, 80, 45, 52, 80, 60, 84], '#7df9ff'], ['Zuzanna P.', [86, 52, 94, 49, 58, 62, 60, 50, 30, 30, 61, 48, 55, 52, 63], '#ffb347'], ['Michał R.', [64, 85, 47, 71, 88, 39, 20, 40, 80, 30, 88, 92, 76, 81, 59], '#b9ff9c'],
+ ['Natalia S.', [70, 58, 69, 62, 55, 90, 40, 10, 40, 80, 52, 40, 66, 58, 72], '#d9b8ff'], ['Tymon G.', [49, 45, 58, 66, 77, 57, 80, 30, 30, 30, 69, 57, 47, 73, 50], '#ff9d9d']
+].map(function (p, i) { return { id: 's' + i, name: p[0], s: p[1], col: p[2], log: fakeLog(p[1]), tries: EXPRM[i % EXPRM.length] }; });
 var PAR = [70, 100, 60, 90, 120];
 function fakeLog(s) { return [0, 1, 2, 3, 4].map(function (i) { var v = s[i]; return { n: i + 1, solved: v >= 50, secs: Math.round([70, 100, 60, 90, 120][i] * (1.75 - v / 100)), tries: v >= 80 ? 1 : v >= 62 ? 2 : v >= 50 ? 3 : 4 }; }); }
 var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 /* The player's own game, if the game saved it in this browser: {log:[{n,solved,secs,tries}]} under talenter_allegro_run. */
 function mine() {
- var raw = store('talenter_allegro_run'); if (qs.has('demo')) raw = JSON.stringify({ log: [{ n: 1, solved: true, secs: 48, tries: 1 }, { n: 2, solved: true, secs: 131, tries: 4 }, { n: 3, solved: true, secs: 55, tries: 2 }, { n: 4, solved: false, secs: 96, tries: 2 }, { n: 5, solved: true, secs: 92, tries: 1 }], style: { team: 60, data: 40, system: 30, act: 20 } });
+ var raw = store('talenter_allegro_run'); if (qs.has('demo')) raw = JSON.stringify({ log: [{ n: 1, solved: true, secs: 48, tries: 1 }, { n: 2, solved: true, secs: 131, tries: 4 }, { n: 3, solved: true, secs: 55, tries: 2 }, { n: 4, solved: false, secs: 96, tries: 2 }, { n: 5, solved: true, secs: 92, tries: 1 }], style: { team: 60, data: 40, system: 30, act: 20 }, work: { score: { kb: 70, ai: 85, roi: 62, kpi: 55, sprint: 78 }, tasks: [{ k: 'ai', tries: EXPRM[0] }] } });
  if (!raw || qs.has('sample')) return null;
  try {
   var d = JSON.parse(raw), log = (d.log || d).filter(function (x) { return x && x.n >= 1 && x.n <= 5; }); if (!log.length) return null;
@@ -262,11 +280,13 @@ function mine() {
   });
   var tot = log.reduce(function (a, x) { return a + (Number(x.secs) || 0); }, 0); s.push(Math.round(clamp(100 - (tot - 300) / 420 * 75, 15, 100)));
   var st = d.style && typeof d.style === 'object' ? d.style : null; ['team', 'data', 'system', 'act'].forEach(function (k) { s.push(st ? Math.round(clamp(Number(st[k]) || 0, 0, 100)) : 25); });
-  return { id: 'me', name: t('you'), me: true, nostyle: !st, s: s, col: '#f2ff00', log: [1, 2, 3, 4, 5].map(function (n) { var x = log.filter(function (y) { return y.n === n; }).pop(); return x ? { n: n, solved: !!x.solved, secs: Math.round(Number(x.secs) || 0), tries: Number(x.tries) || 1 } : { n: n, solved: false, secs: 0, tries: 0 }; }) };
+  var wk = d.work && d.work.score && typeof d.work.score === 'object' ? d.work.score : null; JK.forEach(function (k) { s.push(wk && wk[k] != null ? Math.round(clamp(Number(wk[k]) || 0, 0, 100)) : (wk ? 0 : 50)); });
+  var ai = wk && d.work.tasks ? d.work.tasks.filter(function (x) { return x && x.k === 'ai'; })[0] : null;
+  return { id: 'me', name: t('you'), me: true, nostyle: !st, nojob: !wk, tries: ai && ai.tries ? ai.tries.slice(0, 3) : [], s: s, col: '#f2ff00', log: [1, 2, 3, 4, 5].map(function (n) { var x = log.filter(function (y) { return y.n === n; }).pop(); return x ? { n: n, solved: !!x.solved, secs: Math.round(Number(x.secs) || 0), tries: Number(x.tries) || 1 } : { n: n, solved: false, secs: 0, tries: 0 }; }) };
  } catch (e) { return null; }
 }
 var ME = mine(), ALL = ME ? PEOPLE.concat([ME]) : PEOPLE;
-var W = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50], open = null;
+var W = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], open = null;
 var mmss = function (s) { return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); };
 var total = function (p) { var sw = W.reduce(function (a, b) { return a + b; }, 0); if (!sw) return p.s.reduce(function (a, b) { return a + b; }, 0) / p.s.length; return p.s.reduce(function (a, v, i) { return a + v * W[i]; }, 0) / sw; };
 var AVG = CRIT.map(function (c, i) { return PEOPLE.reduce(function (a, p) { return a + p.s[i]; }, 0) / PEOPLE.length; });
@@ -287,19 +307,26 @@ function radar(s, o) {
 function tries(n) { var f = t('tries'); return n + ' ' + (L === 'en' ? (n === 1 ? f[0] : f[1]) : (n === 1 ? f[0] : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? f[1] : f[2])); }
 function roomsHtml(p) { return '<div class="rooms">' + p.log.map(function (x) { return '<span class="' + (x.solved ? '' : 'no') + '"><b>' + t('room') + ' ' + x.n + '</b>' + (x.tries ? mmss(x.secs) + ' · ' + tries(x.tries) : '–') + (x.solved ? '' : '<br>' + t('notyet')) + '</span>'; }).join('') + '</div>'; }
 
+/* Task 2 for HR: every version of the copilot prompt and how the copilot did on each hidden ticket. */
+function prmHtml(p) {
+ var tr = p.tries || [], h = '<h3 style="color:#b9ff9c">' + t('prmH') + (p.me ? '' : ' <small style="color:var(--g);font-size:12px">(' + t('sample') + ')</small>') + '</h3>';
+ if (!tr.length) return h + '<p class="hon">' + t('prmNone') + '</p>';
+ return h + '<div class="prm">' + tr.map(function (x, j) { return '<div class="tv"><h4>' + t('prmV') + ' ' + (j + 1) + ' · ' + t('prmAt') + ' ' + mmss(Number(x.at) || 0) + '</h4><pre></pre><div class="vd">' + (x.res || []).map(function (r) { var v = { ok: 1, part: 1, fail: 1 }[r.v] ? r.v : 'fail'; return '<span class="' + v + '">' + (t('tk')[r.k] || r.k) + ': ' + t('vd')[v] + '</span>'; }).join('') + '</div></div>'; }).join('') + '<p class="hon">' + t('prmHon') + '</p></div>';
+}
+function fillPrm(r, p) { $$('.prm pre', r).forEach(function (el, j) { el.textContent = String((p.tries[j] || {}).prompt || ''); }); }
 /* ---------- HR ---------- */
 var lvl = function (w) { return t('lv')[w === 0 ? 0 : w <= 25 ? 1 : w <= 60 ? 2 : w <= 85 ? 3 : 4]; };
-var PRESETS = [[50, 50, 50, 50, 50, 50, 50, 50, 50, 50], [20, 90, 30, 80, 100, 10, 0, 90, 40, 0], [70, 30, 90, 50, 20, 90, 0, 0, 60, 90], [100, 10, 60, 10, 10, 10, 0, 0, 0, 0], [30, 30, 30, 60, 30, 40, 100, 50, 30, 30]];
+var PRESETS = [[50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], [20, 90, 30, 80, 100, 10, 0, 90, 40, 0, 40, 50, 90, 100, 20], [70, 30, 90, 50, 20, 90, 0, 0, 60, 90, 60, 30, 50, 60, 90], [100, 10, 60, 10, 10, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0], [30, 30, 30, 60, 30, 40, 100, 50, 30, 30, 30, 40, 40, 40, 60], [10, 30, 10, 40, 30, 10, 0, 30, 60, 30, 90, 100, 80, 70, 60]];
 function drawHr() {
  var v = $('#v-hr');
  v.innerHTML = '<p class="kick">' + t('job') + '</p><h1>' + t('hrH') + '</h1><p class="lead">' + t('hrL') + '</p><div class="hr"><aside class="card y wts"><h2>' + t('wH') + '</h2><p>' + t('wP') + '</p><div class="sls">' +
-  CRIT.map(function (c, i) { return (i === 0 ? '<h3 class="grp" style="color:var(--y)">' + t('grpP') + '</h3>' : i === NP ? '<h3 class="grp">' + t('grpS') + '<small>' + t('grpSs') + '</small></h3>' : '') + '<div class="sl"><label for="w' + i + '"><span>' + cn(c) + '</span><b id="wl' + i + '"></b></label><input type="range" id="w' + i + '" min="0" max="100" step="5" value="' + W[i] + '" data-i="' + i + '"></div>'; }).join('') +
+  CRIT.map(function (c, i) { return (i === 0 ? '<h3 class="grp" style="color:var(--y)">' + t('grpP') + '</h3>' : i === NP ? '<h3 class="grp">' + t('grpS') + '<small>' + t('grpSs') + '</small></h3>' : i === NJ ? '<h3 class="grp" style="color:#b9ff9c">' + t('grpJ') + '<small>' + t('grpJs') + '</small></h3>' : '') + '<div class="sl"><label for="w' + i + '"><span>' + cn(c) + '</span><b id="wl' + i + '"></b></label><input type="range" id="w' + i + '" min="0" max="100" step="5" value="' + W[i] + '" data-i="' + i + '"></div>'; }).join('') +
   '</div><div class="pre">' + t('pre').map(function (n, i) { return '<button type="button" data-p="' + i + '">' + n + '</button>'; }).join('') + '</div></aside>' +
-  '<div><div class="best">' + PZ.map(function (c, i) { return '<div><span>' + t('best') + ': ' + cs(c) + '</span><b>' + BEST[i].name + '</b> ' + BEST[i].s[i] + '</div>'; }).join('') + '</div>' +
-  '<div class="th"><span>#</span><span>' + t('cand') + '</span>' + CRIT.map(function (c, i) { return '<span data-c="' + i + '"' + (c.st ? ' class="st" title="' + cn(c) + '"' : '') + '>' + cs(c) + '</span>'; }).join('') + '<span>' + t('match') + '</span></div><div id="rows">' +
+  '<div><div class="best">' + PZ.concat(JI.map(function (i) { return CRIT[i]; })).map(function (c, j) { var i = CRIT.indexOf(c); return '<div><span>' + t('best') + ': ' + cs(c) + '</span><b>' + BEST[i].name + '</b> ' + BEST[i].s[i] + '</div>'; }).join('') + '</div>' +
+  '<div class="th"><span>#</span><span>' + t('cand') + '</span>' + CRIT.map(function (c, i) { return '<span data-c="' + i + '"' + (c.st ? ' class="st" title="' + cn(c) + '"' : c.jb ? ' class="jb" title="' + cn(c) + '"' : '') + '>' + cs(c) + '</span>'; }).join('') + '<span>' + t('match') + '</span></div><div id="rows">' +
   ALL.map(function (p) {
    return '<div class="row' + (p.me ? ' me' : '') + '" data-id="' + p.id + '"><button type="button" class="top" aria-expanded="false"><span class="rk"></span><span class="who"><span class="av" style="background:' + p.col + '">' + p.name.replace(/[^A-ZŁŻŚĆ]/g, '').slice(0, 2) + '</span><span><b>' + p.name + '</b><small>' + (p.me ? t('yours') : t('sample')) + '</small></span></span>' +
-    p.s.map(function (s, i) { return '<span class="c' + (CRIT[i].st ? ' st' : '') + (BEST[i] === p ? ' top1' : '') + '" data-c="' + i + '"><i>' + cs(CRIT[i]).slice(0, 3) + '</i><b>' + s + '</b><u><s style="width:' + s + '%"></s></u></span>'; }).join('') +
+    p.s.map(function (s, i) { return '<span class="c' + (CRIT[i].st ? ' st' : CRIT[i].jb ? ' jb' : '') + (BEST[i] === p ? ' top1' : '') + '" data-c="' + i + '"><i>' + cs(CRIT[i]).slice(0, 3) + '</i><b>' + s + '</b><u><s style="width:' + s + '%"></s></u></span>'; }).join('') +
     '<span class="tot"></span></button><div class="det"></div></div>';
   }).join('') + '</div></div></div>';
  $$('input[type=range]', v).forEach(function (el) { el.addEventListener('input', function () { W[+el.dataset.i] = +el.value; $$('.pre button', v).forEach(function (b) { b.classList.remove('on'); }); sort(true); }); });
@@ -313,8 +340,8 @@ function details() {
   if (!on) { d.innerHTML = ''; return; }
   var order = p.s.slice(0, NP).map(function (s, i) { return i; }).sort(function (a, b) { return p.s[b] - p.s[a]; }), hi = order.slice(0, 2);
   d.innerHTML = '<div class="rad">' + radar(p.s, { avg: AVG, hi: hi }) + '<p class="leg"><i></i>' + t('avg') + '</p></div><div><h3>' + t('profile') + '</h3><div class="bars">' +
-   CRIT.map(function (c, i) { return (i === NP ? '<h3 style="color:#7df9ff">' + t('grpS') + '</h3>' : '') + '<div class="bar' + (hi.indexOf(i) >= 0 ? ' hi' : '') + '"><span>' + cn(c) + '</span><u><s style="width:' + p.s[i] + '%"></s><em style="left:' + AVG[i] + '%"></em></u><b>' + p.s[i] + '</b></div>'; }).join('') +
-   '</div><h3>' + t('rooms') + '</h3>' + roomsHtml(p) + '</div>';
+   CRIT.map(function (c, i) { return (i === NP ? '<h3 style="color:#7df9ff">' + t('grpS') + '</h3>' : i === NJ ? '<h3 style="color:#b9ff9c">' + t('grpJ') + '</h3>' : '') + '<div class="bar' + (hi.indexOf(i) >= 0 ? ' hi' : '') + '"><span>' + cn(c) + '</span><u><s style="width:' + p.s[i] + '%"></s><em style="left:' + AVG[i] + '%"></em></u><b>' + p.s[i] + '</b></div>'; }).join('') +
+   '</div><h3>' + t('rooms') + '</h3>' + roomsHtml(p) + prmHtml(p) + '</div>'; fillPrm(d, p);
  });
 }
 function sort(anim) {
@@ -339,6 +366,7 @@ function drawMe() {
   '<div class="rad">' + radar(p.s, { hi: good }) + '</div></div>' +
   '<div class="two"><div class="good"><h2>' + t('good') + '</h2>' + good.map(tile).join('') + '</div><div class="hard"><h2>' + t('hard') + '</h2>' + hard.map(tile).join('') + '</div></div>' +
   '<div class="all"><h2>' + t('lead') + '</h2><p class="lead2">' + t('leadL') + (p.nostyle ? ' ' + t('nostyle') : '') + '</p>' + SI.map(function (i) { var c = CRIT[i]; return '<div class="ln st' + (i === topS ? ' hi' : '') + '"><h3>' + c['s' + L] + '<small>' + c['w' + L] + '</small></h3><u><s style="width:' + p.s[i] + '%"></s></u><p>' + word(i) + '</p></div>'; }).join('') + '</div>' +
+  '<div class="all"><h2>' + t('job2') + '</h2><p class="lead2">' + t('job2L') + (p.nojob ? ' ' + t('nojob') : '') + '</p>' + JI.map(function (i) { var c = CRIT[i]; return '<div class="ln jb"><h3>' + cn(c) + '<small>' + c['w' + L] + '</small></h3><u><s style="width:' + p.s[i] + '%"></s></u><p>' + word(i) + '</p></div>'; }).join('') + '</div>' +
   '<div class="all"><h2>' + t('all') + '</h2>' + PZ.map(function (c, i) { return '<div class="ln' + (good.indexOf(i) >= 0 ? ' hi' : '') + '"><h3>' + cn(c) + '<small>' + c['w' + L] + '</small></h3><u><s style="width:' + p.s[i] + '%"></s></u><p>' + word(i) + '</p></div>'; }).join('') + '</div>' +
   '<p class="note">' + t('note') + '</p><div class="acts"><a class="pill" href="../">' + t(real ? 'again' : 'play') + '</a><a class="pill alt" href="#hr" data-go="hr">' + t('toHr') + '</a></div>';
  $('[data-go]', v).onclick = function (e) { e.preventDefault(); show('hr'); scrollTo(0, 0); };
